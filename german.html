@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>German Core Words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and clear
+   IDEA a German flashcard box and a DIN-signage word register
+   PICTURE one large flip card on a gold field, gender coloured edge
+   COLOUR white/near-black ground, black ink, flag gold field, flag red accent; der blue, die red, das green
+   TYPE Barlow Condensed for words, Barlow for text
+   LAYOUT title row, then the card band full width; register table below; phone stacks card then controls */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e3e3e3,#2c2c2c);--gold:light-dark(#ffce00,#3a2f00);--card:light-dark(#fff,#1c1c1c);--red:light-dark(#d00000,#ff5a4f);--der:light-dark(#2456c9,#7aa2ff);--die:light-dark(#c8102e,#ff6b7d);--das:light-dark(#167a3e,#5fd08c);--chip:light-dark(#f3f3f3,#232323)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05}
+h1{font-size:clamp(34px,5vw,50px);margin:0;text-wrap:balance}
+h2{font-size:32px;margin:0 0 6px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;padding-bottom:18px}
+.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-weight:600}
+.g{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:14px}
+.g.der{background:var(--der)}.g.die{background:var(--die)}.g.das{background:var(--das)}
+:root[data-theme=dark] .g,.g{color:light-dark(#fff,#111)}
+.field{background:var(--gold);padding-block:clamp(22px,4vw,44px)}
+.deck{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch}
+.card{position:relative;background:var(--card);border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.18);min-height:330px;padding:26px 28px 22px 34px;display:flex;flex-direction:column;cursor:pointer;outline-offset:4px}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;border-radius:14px 0 0 14px;background:var(--edge,var(--ink))}
+.card .meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px}
+.card .big{font-size:clamp(46px,8vw,84px);font-weight:700;margin:14px 0 4px;overflow-wrap:anywhere}
+.card .art{color:var(--edge);font-weight:600}
+.say{font-size:20px}.say b{font-weight:600}.ipa{color:var(--mute)}
+.back{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.back .mean{font-size:24px;font-weight:600;line-height:1.25}
+.forms{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-top:10px;font-size:15px}
+.forms dt{color:var(--mute)}.forms dd{margin:0}
+.hint{color:var(--mute);font-size:14px;margin-top:auto;padding-top:14px}
+.side{display:flex;flex-direction:column;gap:14px;color:light-dark(#111,#f1f1f1)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid light-dark(#111,#555);background:var(--card);cursor:pointer;font-weight:600}
+button:hover{background:var(--chip)}button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.on{background:light-dark(#111,#f1f1f1);color:light-dark(#fff,#111)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.lbl{font-weight:600;font-size:14px;margin-bottom:-6px}
+.progress{font-size:15px}
+.bar{height:10px;border-radius:5px;background:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.12));overflow:hidden}.bar i{display:block;height:100%;background:light-dark(#111,#ffce00)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
+input[type=search]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:min(320px,100%)}
+select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px}
+.count{color:var(--mute);margin-left:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.w{font-weight:600;font-size:18px;white-space:nowrap}
+td.w .a{font-weight:500;font-size:15px;margin-right:4px}
+td.n{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+td.f{font-size:14.5px;line-height:1.45}td.f em{font-style:normal;color:var(--mute)}
+.pos{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--chip);font-size:13.5px;white-space:nowrap}
+.hide .m{color:transparent;background:var(--chip);border-radius:4px}
+.hide tr:hover .m{color:inherit;background:none}
+.spk{min-height:32px;padding:0 8px;border-width:1px;margin-left:6px;vertical-align:middle}
+.spk svg{width:16px;height:16px;display:block}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 36px}
+.notes h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:22px;margin:0 0 4px}
+.notes p,.notes li{margin:4px 0;font-size:15.5px}.notes ul{padding-left:18px;margin:0}
+.done td.w::after{content:" ✓";color:var(--das)}
+@media(max-width:820px){.deck{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:500}.stack td:empty{display:none}.stack td.w{white-space:normal}.card{min-height:300px;padding:20px 18px 18px 28px}.count{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.card.flip{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.985)}to{transform:none}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap top">
+<div><h1>The 360 German words you'll meet most</h1>
+<p>Flip the card to test yourself, or browse the full list below. Each word has a sound-it-out guide, its type, and the forms you need: gender and plural for nouns, all four tenses for verbs, and comparisons for adjectives.</p></div>
+<div class="legend" aria-label="Noun gender colours"><span class="g der">der · masculine</span><span class="g die">die · feminine</span><span class="g das">das · neuter</span></div>
+</div></header>
+<section class="field band"><div class="wrap deck">
+<div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, press to flip"></div>
+<div class="side">
+<div class="lbl">Practise</div>
+<div class="row" id="types"></div>
+<div class="row"><select id="band" aria-label="Frequency band"><option value="0">All frequency bands</option><option value="1">Most common (1–110)</option><option value="2">Common (111–240)</option><option value="3">Useful (241–362)</option></select>
+<label class="ck"><input type="checkbox" id="unknown"> Only words I don't know yet</label></div>
+<div class="row"><button id="prev">Previous</button><button id="flip" class="pri">Flip</button><button id="next">Next</button><button id="shuf">Shuffle</button></div>
+<div class="row"><button id="know">I know this</button><button id="say">Hear it</button></div>
+<div class="progress" id="prog"></div><div class="bar"><i id="pbar" style="width:0"></i></div>
+<div style="font-size:14px">Keys: space flips, ← → move, K marks known.</div>
+</div></div></section>
+<main class="band"><div class="wrap">
+<h2>Full word list</h2>
+<div class="tools"><input type="search" id="q" placeholder="Search German or English" aria-label="Search"><select id="sort" aria-label="Sort"><option value="f">Most common first</option><option value="a">A to Z</option></select>
+<label class="ck"><input type="checkbox" id="hideEn"> Hide English (hover to peek)</label><span class="count" id="count"></span></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>#</th><th>German</th><th>Say it</th><th>Meaning</th><th>Type</th><th>Forms</th></tr></thead><tbody></tbody></table></div>
+</div></main>
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap notes">
+<div><h3>How to read "Say it"</h3><ul>
+<li>CAPITALS mark the stressed syllable: HAH-ben.</li>
+<li><b>kh</b> is the German ch. After a, o, u it's a throaty sound like clearing your throat (Bach, nach). After e, i, ä, ü it's softer, like a whispered "hy" (ich, nicht).</li>
+<li><b>ue</b> (ü): say "ee" while rounding your lips as for "oo". <b>oe</b> (ö): say "ay" with rounded lips.</li>
+<li>German <b>w</b> sounds like English v, <b>v</b> like f, <b>z</b> like ts, and <b>s</b> before a vowel like z.</li>
+<li>The German r is made in the throat. At the end of a word (der, aber) it softens to a short "uh".</li>
+<li>ei sounds like "eye" (mein), ie like "ee" (die), eu/äu like "oy" (neu).</li></ul></div>
+<div><h3>How the verb forms work</h3><ul>
+<li><b>Present</b>: ich / du / er-sie-es form. The wir and sie/Sie forms equal the infinitive (wir machen).</li>
+<li><b>Simple past</b> (Präteritum): the ich and er form, used mostly in writing, and for sein, haben and the modal verbs in speech.</li>
+<li><b>Perfect</b>: the everyday spoken past, haben or sein + past participle. Verbs of movement or change of state use sein.</li>
+<li><b>Future</b>: werden + infinitive (ich werde gehen). In speech Germans often just use the present with a time word: Ich gehe morgen.</li></ul></div>
+<div><h3>About this list</h3><ul>
+<li>Words are grouped into three bands by how often they appear in everyday spoken and written German. The order is approximate, put together from general frequency lists rather than one exact corpus.</li>
+<li>Pronunciation guides are approximations for English speakers. Use the IPA or the Hear it button for the exact sound (it uses your device's German voice, if it has one).</li>
+<li>Your "known" marks are saved in this browser only.</li></ul></div>
+</div></section>
+<script type="text/plain" id="data">
+W|1|der|Article|the (masculine)|dair|deːɐ̯|Also "who/that" as a relative pronoun.
+W|1|die|Article|the (feminine; all plurals)|dee|diː|
+W|1|das|Article|the (neuter); that|dahss|das|
+W|1|und|Conjunction|and|oont|ʊnt|
+V|1|sein|to be|zine|zaɪ̯n|bin,bist,ist|war|ist gewesen|Irregular: wir sind, ihr seid, sie sind.
+W|1|in|Preposition|in, into|in|ɪn|
+W|1|ein|Article|a, an|ine|aɪ̯n|eine for feminine nouns.
+W|1|zu|Preposition|to; too|tsoo|tsuː|
+V|1|haben|to have|HAH-ben|ˈhaːbn̩|habe,hast,hat|hatte|hat gehabt|
+W|1|ich|Pronoun|I|ikh|ɪç|
+V|1|werden|to become; will (future helper)|VAIR-den|ˈveːɐ̯dn̩|werde,wirst,wird|wurde|ist geworden|Used to make the future: ich werde gehen.
+W|1|sie|Pronoun|she; they; Sie = you (formal)|zee|ziː|Capital Sie is the polite "you".
+W|1|von|Preposition|from, of|fon|fɔn|
+W|1|nicht|Adverb|not|nikht|nɪçt|
+W|1|mit|Preposition|with|mit|mɪt|
+W|1|es|Pronoun|it|ess|ɛs|
+W|1|sich|Pronoun|oneself, himself, herself (reflexive)|zikh|zɪç|
+W|1|auch|Adverb|also, too|owkh|aʊ̯x|
+W|1|auf|Preposition|on, onto|owf|aʊ̯f|
+W|1|für|Preposition|for|fuer|fyːɐ̯|
+W|1|an|Preposition|at, on (a wall, side)|ahn|an|
+W|1|er|Pronoun|he|air|eːɐ̯|
+W|1|so|Adverb|so, like this|zoh|zoː|
+W|1|dass|Conjunction|that (as in "I think that…")|dahss|das|
+V|1|können|can, to be able to|KOEN-en|ˈkœnən|kann,kannst,kann|konnte|hat gekonnt|Modal verb.
+W|1|du|Pronoun|you (informal, one person)|doo|duː|
+W|1|wie|Question word|how; as, like|vee|viː|
+W|1|wir|Pronoun|we|veer|viːɐ̯|
+W|1|noch|Adverb|still, yet|nokh|nɔx|
+W|1|aber|Conjunction|but|AH-ber|ˈaːbɐ|
+W|1|bei|Preposition|at, near, with (at someone's place)|by|baɪ̯|
+W|1|was|Question word|what|vahss|vas|
+W|1|oder|Conjunction|or|OH-der|ˈoːdɐ|
+W|1|nur|Adverb|only|noor|nuːɐ̯|
+V|1|müssen|must, to have to|MUESS-en|ˈmʏsn̩|muss,musst,muss|musste|hat gemusst|Modal verb.
+W|1|aus|Preposition|out of, from|owss|aʊ̯s|
+W|1|wenn|Conjunction|if, when(ever)|ven|vɛn|
+V|1|sagen|to say|ZAH-gen|ˈzaːɡn̩|sage,sagst,sagt|sagte|hat gesagt|
+N|1|Jahr|das|Jahre|year|yahr|jaːɐ̯
+W|1|schon|Adverb|already|shohn|ʃoːn|
+W|1|nach|Preposition|after; to (cities, countries)|nahkh|naːx|
+W|1|ja|Particle|yes|yah|jaː|
+V|1|machen|to make, to do|MAH-khen|ˈmaxn̩|mache,machst,macht|machte|hat gemacht|
+W|1|man|Pronoun|one, you, people (in general)|mahn|man|man sagt = people say.
+V|1|geben|to give|GAY-ben|ˈɡeːbn̩|gebe,gibst,gibt|gab|hat gegeben|es gibt = there is / there are.
+W|1|um|Preposition|around; at (clock time)|oom|ʊm|um 8 Uhr = at 8 o'clock.
+V|1|wollen|to want|VOLL-en|ˈvɔlən|will,willst,will|wollte|hat gewollt|Modal verb.
+W|1|ihr|Pronoun|you all (informal); her; their|eer|iːɐ̯|
+W|1|mehr|Adverb|more|mair|meːɐ̯|
+V|1|kommen|to come|KOMM-en|ˈkɔmən|komme,kommst,kommt|kam|ist gekommen|
+V|1|sollen|should, to be supposed to|ZOLL-en|ˈzɔlən|soll,sollst,soll|sollte|hat gesollt|Modal verb.
+V|1|gehen|to go, to walk|GAY-en|ˈɡeːən|gehe,gehst,geht|ging|ist gegangen|Wie geht's? = How are you?
+W|1|dann|Adverb|then|dahn|dan|
+W|1|jetzt|Adverb|now|yetst|jɛtst|
+W|1|hier|Adverb|here|heer|hiːɐ̯|
+W|1|da|Adverb|there; since (because)|dah|daː|
+N|1|Mann|der|Männer|man; husband|mahn|man
+N|1|Frau|die|Frauen|woman; wife; Mrs|frow|fʁaʊ̯
+N|1|Zeit|die|Zeiten|time|tsite|tsaɪ̯t
+A|1|gut|good; well|goot|ɡuːt|besser|am besten
+A|1|groß|big, tall, great|grohss|ɡʁoːs|größer|am größten
+A|1|neu|new|noy|nɔʏ̯|neuer|am neuesten
+A|1|viel|much, a lot (of)|feel|fiːl|mehr|am meisten
+N|1|Mensch|der|Menschen|person, human being|mensh|mɛnʃ
+N|1|Tag|der|Tage|day|tahk|taːk
+V|1|sehen|to see|ZAY-en|ˈzeːən|sehe,siehst,sieht|sah|hat gesehen|
+V|1|wissen|to know (a fact)|VISS-en|ˈvɪsn̩|weiß,weißt,weiß|wusste|hat gewusst|
+V|1|lassen|to let, to leave|LAHSS-en|ˈlasn̩|lasse,lässt,lässt|ließ|hat gelassen|
+V|1|stehen|to stand|SHTAY-en|ˈʃteːən|stehe,stehst,steht|stand|hat gestanden|In southern Germany/Austria: ist gestanden.
+V|1|finden|to find; to think (an opinion)|FIN-den|ˈfɪndn̩|finde,findest,findet|fand|hat gefunden|Ich finde das gut = I think that's good.
+V|1|bleiben|to stay, to remain|BLY-ben|ˈblaɪ̯bn̩|bleibe,bleibst,bleibt|blieb|ist geblieben|
+W|1|mein|Possessive|my|mine|maɪ̯n|meine for feminine and plural.
+W|1|dieser|Pronoun|this, these|DEE-zer|ˈdiːzɐ|diese, dieses by gender.
+W|1|alle|Pronoun|all, everyone|AHL-le|ˈalə|
+W|1|kein|Article|no, not a|kine|kaɪ̯n|Ich habe kein Auto = I don't have a car.
+W|1|über|Preposition|over, above; about|UE-ber|ˈyːbɐ|
+W|1|vor|Preposition|in front of; before; ago|for|foːɐ̯|vor zwei Jahren = two years ago.
+W|1|als|Conjunction|as; than; when (in the past)|ahls|als|größer als = bigger than.
+W|1|immer|Adverb|always|IMM-er|ˈɪmɐ|
+W|1|sehr|Adverb|very|zair|zeːɐ̯|
+W|1|wieder|Adverb|again|VEE-der|ˈviːdɐ|
+W|1|denn|Conjunction|because; (softens questions)|den|dɛn|
+W|1|weil|Conjunction|because (verb goes to the end)|vile|vaɪ̯l|
+W|1|wo|Question word|where|voh|voː|
+W|1|wer|Question word|who|vair|veːɐ̯|
+W|1|bis|Preposition|until, up to|biss|bɪs|Bis morgen! = See you tomorrow!
+W|1|nein|Particle|no|nine|naɪ̯n|
+W|1|zwei|Number|two|tsvy|tsvaɪ̯|
+W|1|eins|Number|one|ines|aɪ̯ns|
+W|1|drei|Number|three|dry|dʁaɪ̯|
+N|1|Kind|das|Kinder|child|kint|kɪnt
+N|1|Haus|das|Häuser|house|howss|haʊ̯s
+W|1|ganz|Adverb|whole; quite, completely|gahnts|ɡants|
+A|1|alt|old|ahlt|alt|älter|am ältesten
+A|1|klein|small, little|kline|klaɪ̯n|kleiner|am kleinsten
+W|1|andere|Adjective|other, different|AHN-de-re|ˈandəʁə|No comparative.
+W|1|erste|Adjective|first|AIR-ste|ˈeːɐ̯stə|
+V|1|liegen|to lie (be lying), to be located|LEE-gen|ˈliːɡn̩|liege,liegst,liegt|lag|hat gelegen|Southern Germany/Austria: ist gelegen.
+V|1|heißen|to be called|HY-sen|ˈhaɪ̯sn̩|heiße,heißt,heißt|hieß|hat geheißen|Ich heiße … = My name is …
+V|1|denken|to think|DENG-ken|ˈdɛŋkn̩|denke,denkst,denkt|dachte|hat gedacht|
+V|1|nehmen|to take|NAY-men|ˈneːmən|nehme,nimmst,nimmt|nahm|hat genommen|
+V|1|tun|to do|toon|tuːn|tue,tust,tut|tat|hat getan|Es tut mir leid = I'm sorry.
+V|1|dürfen|may, to be allowed to|DUER-fen|ˈdʏʁfn̩|darf,darfst,darf|durfte|hat gedurft|Modal verb.
+V|1|mögen|to like|MOE-gen|ˈmøːɡn̩|mag,magst,mag|mochte|hat gemocht|ich möchte = I would like.
+N|1|Leben|das|Leben|life|LAY-ben|ˈleːbn̩
+N|1|Welt|die|Welten|world|velt|vɛlt
+N|1|Land|das|Länder|country; land|lahnt|lant
+N|1|Hand|die|Hände|hand|hahnt|hant
+N|1|Stadt|die|Städte|city, town|shtaht|ʃtat
+N|1|Weg|der|Wege|way, path|vayk|veːk
+W|2|heute|Adverb|today|HOY-te|ˈhɔʏ̯tə|
+W|2|morgen|Adverb|tomorrow|MOR-gen|ˈmɔʁɡn̩|Capital Morgen (noun) = morning.
+W|2|gestern|Adverb|yesterday|GESS-tern|ˈɡɛstɐn|
+W|2|vielleicht|Adverb|maybe, perhaps|fee-LYKHT|fiˈlaɪ̯çt|
+W|2|also|Adverb|so, therefore, well…|AHL-zoh|ˈalzo|Not English "also" (that's auch).
+W|2|doch|Particle|yes (contradicting a "no"); after all|dokh|dɔx|
+W|2|mal|Particle|just, once; times (×)|mahl|maːl|Komm mal her! = Come here (softened).
+W|2|dort|Adverb|there|dort|dɔʁt|
+W|2|etwas|Pronoun|something; somewhat|ET-vahss|ˈɛtvas|
+W|2|nichts|Pronoun|nothing|nikhts|nɪçts|
+W|2|ob|Conjunction|whether, if|op|ɔp|
+W|2|warum|Question word|why|vah-ROOM|vaˈʁʊm|
+W|2|wann|Question word|when (questions)|vahn|van|
+W|2|welche|Question word|which|VEL-khe|ˈvɛlçə|welcher, welches by gender.
+W|2|durch|Preposition|through|doorkh|dʊʁç|
+W|2|gegen|Preposition|against; around (time)|GAY-gen|ˈɡeːɡn̩|
+W|2|ohne|Preposition|without|OH-ne|ˈoːnə|
+W|2|unter|Preposition|under; among|OON-ter|ˈʊntɐ|
+W|2|zwischen|Preposition|between|TSVISH-en|ˈtsvɪʃn̩|
+W|2|seit|Preposition|since; for (time up to now)|zite|zaɪ̯t|seit drei Jahren = for three years.
+W|2|sondern|Conjunction|but rather|ZON-dern|ˈzɔndɐn|nicht A, sondern B.
+W|2|jeder|Pronoun|every, each|YAY-der|ˈjeːdɐ|jede, jedes by gender.
+W|2|dein|Possessive|your (informal)|dine|daɪ̯n|
+W|2|sein|Possessive|his, its|zine|zaɪ̯n|Same spelling as the verb "to be".
+W|2|unser|Possessive|our|OON-zer|ˈʊnzɐ|
+W|2|mich|Pronoun|me (direct object)|mikh|mɪç|
+W|2|mir|Pronoun|(to) me|meer|miːɐ̯|
+W|2|dich|Pronoun|you (direct object, informal)|dikh|dɪç|
+W|2|dir|Pronoun|(to) you (informal)|deer|diːɐ̯|
+W|2|uns|Pronoun|us, (to) us|oonss|ʊns|
+W|2|ihn|Pronoun|him (direct object)|een|iːn|
+W|2|ihm|Pronoun|(to) him|eem|iːm|
+W|2|gern|Adverb|gladly; to like doing|gairn|ɡɛʁn|Comparative: lieber, am liebsten. Ich spiele gern = I like playing.
+W|2|oft|Adverb|often|oft|ɔft|Comparative: öfter.
+W|2|bald|Adverb|soon|bahlt|balt|
+W|2|zusammen|Adverb|together|tsoo-ZAHM-men|tsuˈzamən|
+W|2|genau|Adverb|exactly|ge-NOW|ɡəˈnaʊ̯|
+W|2|natürlich|Adverb|of course, naturally|nah-TUER-likh|naˈtyːɐ̯lɪç|
+W|2|wirklich|Adverb|really|VIRK-likh|ˈvɪʁklɪç|
+W|2|zurück|Adverb|back|tsoo-RUECK|tsuˈʁʏk|
+W|2|bitte|Particle|please; you're welcome|BIT-te|ˈbɪtə|
+W|2|danke|Particle|thank you|DAHNG-ke|ˈdaŋkə|
+W|2|vier|Number|four|feer|fiːɐ̯|
+W|2|fünf|Number|five|fuenf|fʏnf|
+W|2|zehn|Number|ten|tsayn|tseːn|
+W|2|hundert|Number|hundred|HOON-dert|ˈhʊndɐt|
+V|2|glauben|to believe|GLOW-ben|ˈɡlaʊ̯bn̩|glaube,glaubst,glaubt|glaubte|hat geglaubt|
+V|2|halten|to hold; to stop|HAHL-ten|ˈhaltn̩|halte,hältst,hält|hielt|hat gehalten|
+V|2|zeigen|to show|TSY-gen|ˈtsaɪ̯ɡn̩|zeige,zeigst,zeigt|zeigte|hat gezeigt|
+V|2|sprechen|to speak|SHPREKH-en|ˈʃpʁɛçn̩|spreche,sprichst,spricht|sprach|hat gesprochen|
+V|2|bringen|to bring|BRING-en|ˈbʁɪŋən|bringe,bringst,bringt|brachte|hat gebracht|
+V|2|leben|to live, to be alive|LAY-ben|ˈleːbn̩|lebe,lebst,lebt|lebte|hat gelebt|
+V|2|fahren|to drive, to go (by vehicle)|FAH-ren|ˈfaːʁən|fahre,fährst,fährt|fuhr|ist gefahren|hat gefahren when you drive something: Ich habe das Auto gefahren.
+V|2|meinen|to mean; to think (an opinion)|MY-nen|ˈmaɪ̯nən|meine,meinst,meint|meinte|hat gemeint|
+V|2|fragen|to ask|FRAH-gen|ˈfʁaːɡn̩|frage,fragst,fragt|fragte|hat gefragt|
+V|2|kennen|to know (a person, a place)|KENN-en|ˈkɛnən|kenne,kennst,kennt|kannte|hat gekannt|
+V|2|spielen|to play|SHPEE-len|ˈʃpiːlən|spiele,spielst,spielt|spielte|hat gespielt|
+V|2|arbeiten|to work|AR-by-ten|ˈaʁbaɪ̯tn̩|arbeite,arbeitest,arbeitet|arbeitete|hat gearbeitet|
+V|2|brauchen|to need|BROW-khen|ˈbʁaʊ̯xn̩|brauche,brauchst,braucht|brauchte|hat gebraucht|
+V|2|verstehen|to understand|fair-SHTAY-en|fɛɐ̯ˈʃteːən|verstehe,verstehst,versteht|verstand|hat verstanden|
+V|2|bekommen|to get, to receive|be-KOMM-en|bəˈkɔmən|bekomme,bekommst,bekommt|bekam|hat bekommen|Not "become" (that's werden).
+V|2|beginnen|to begin|be-GINN-en|bəˈɡɪnən|beginne,beginnst,beginnt|begann|hat begonnen|
+V|2|schreiben|to write|SHRY-ben|ˈʃʁaɪ̯bn̩|schreibe,schreibst,schreibt|schrieb|hat geschrieben|
+V|2|stellen|to put (standing up), to place|SHTELL-en|ˈʃtɛlən|stelle,stellst,stellt|stellte|hat gestellt|eine Frage stellen = to ask a question.
+V|2|folgen|to follow|FOL-gen|ˈfɔlɡn̩|folge,folgst,folgt|folgte|ist gefolgt|
+V|2|lernen|to learn, to study|LAIR-nen|ˈlɛʁnən|lerne,lernst,lernt|lernte|hat gelernt|
+V|2|sitzen|to sit|ZIT-sen|ˈzɪtsn̩|sitze,sitzt,sitzt|saß|hat gesessen|Southern Germany/Austria: ist gesessen.
+V|2|laufen|to run; to walk|LOW-fen|ˈlaʊ̯fn̩|laufe,läufst,läuft|lief|ist gelaufen|
+V|2|helfen|to help|HELL-fen|ˈhɛlfn̩|helfe,hilfst,hilft|half|hat geholfen|Takes the dative: Ich helfe dir.
+V|2|hören|to hear, to listen|HOE-ren|ˈhøːʁən|höre,hörst,hört|hörte|hat gehört|
+V|2|essen|to eat|ESS-en|ˈɛsn̩|esse,isst,isst|aß|hat gegessen|
+V|2|wohnen|to live (reside)|VOH-nen|ˈvoːnən|wohne,wohnst,wohnt|wohnte|hat gewohnt|Ich wohne in Berlin.
+V|2|anfangen|to start, to begin|AHN-fahng-en|ˈanfaŋən|fange an,fängst an,fängt an|fing an|hat angefangen|Separable: the "an" moves to the end.
+V|2|gehören|to belong (to)|ge-HOE-ren|ɡəˈhøːʁən|gehöre,gehörst,gehört|gehörte|hat gehört|Das gehört mir = That's mine.
+V|2|treffen|to meet; to hit|TREFF-en|ˈtʁɛfn̩|treffe,triffst,trifft|traf|hat getroffen|
+V|2|suchen|to look for, to search|ZOO-khen|ˈzuːxn̩|suche,suchst,sucht|suchte|hat gesucht|
+N|2|Auge|das|Augen|eye|OW-ge|ˈaʊ̯ɡə
+N|2|Kopf|der|Köpfe|head|kopf|kɔpf
+N|2|Teil|der|Teile|part|tile|taɪ̯l
+N|2|Arbeit|die|Arbeiten|work, job|AR-bite|ˈaʁbaɪ̯t
+N|2|Geld|das|Gelder|money|gelt|ɡɛlt
+N|2|Frage|die|Fragen|question|FRAH-ge|ˈfʁaːɡə
+N|2|Seite|die|Seiten|side; page|ZY-te|ˈzaɪ̯tə
+N|2|Sache|die|Sachen|thing, matter|ZAH-khe|ˈzaxə
+N|2|Ende|das|Enden|end|EN-de|ˈɛndə
+N|2|Wort|das|Wörter|word|vort|vɔʁt
+N|2|Name|der|Namen|name|NAH-me|ˈnaːmə
+N|2|Nacht|die|Nächte|night|nahkht|naxt
+N|2|Morgen|der|Morgen|morning|MOR-gen|ˈmɔʁɡn̩
+N|2|Abend|der|Abende|evening|AH-bent|ˈaːbn̩t
+N|2|Woche|die|Wochen|week|VOKH-e|ˈvɔxə
+N|2|Stunde|die|Stunden|hour; lesson|SHTOON-de|ˈʃtʊndə
+N|2|Uhr|die|Uhren|clock, watch; o'clock|oor|uːɐ̯
+N|2|Familie|die|Familien|family|fah-MEE-lee-e|faˈmiːli̯ə
+N|2|Mutter|die|Mütter|mother|MOOT-ter|ˈmʊtɐ
+N|2|Vater|der|Väter|father|FAH-ter|ˈfaːtɐ
+N|2|Freund|der|Freunde|friend (male); boyfriend|froynt|fʁɔʏ̯nt
+N|2|Leute|die|Leute|people|LOY-te|ˈlɔʏ̯tə
+N|2|Herr|der|Herren|Mr; gentleman|hair|hɛʁ
+N|2|Grund|der|Gründe|reason; ground|groont|ɡʁʊnt
+N|2|Beispiel|das|Beispiele|example|BY-shpeel|ˈbaɪ̯ʃpiːl
+N|2|Platz|der|Plätze|place, square; seat|plahts|plats
+N|2|Schule|die|Schulen|school|SHOO-le|ˈʃuːlə
+N|2|Wasser|das|Wasser|water|VAHSS-er|ˈvasɐ
+N|2|Problem|das|Probleme|problem|pro-BLAYM|pʁoˈbleːm
+N|2|Geschichte|die|Geschichten|story; history|ge-SHIKH-te|ɡəˈʃɪçtə
+N|2|Deutsch|das|—|German (language)|doytsh|dɔʏ̯tʃ
+N|2|Deutschland|das|—|Germany|DOYTSH-lahnt|ˈdɔʏ̯tʃlant
+N|2|Moment|der|Momente|moment|mo-MENT|moˈmɛnt
+N|2|Ort|der|Orte|place, location|ort|ɔʁt
+N|2|Bild|das|Bilder|picture, image|bilt|bɪlt
+A|2|lang|long|lahng|laŋ|länger|am längsten
+A|2|hoch|high, tall|hohkh|hoːx|höher|am höchsten
+A|2|jung|young|yoong|jʊŋ|jünger|am jüngsten
+A|2|schön|beautiful, nice|shoen|ʃøːn|schöner|am schönsten
+A|2|klar|clear|klahr|klaːɐ̯|klarer|am klarsten
+A|2|wichtig|important|VIKH-tikh|ˈvɪçtɪç|wichtiger|am wichtigsten
+A|2|richtig|right, correct|RIKH-tikh|ˈʁɪçtɪç|—|—
+A|2|möglich|possible|MOEG-likh|ˈmøːklɪç|—|—
+A|2|gleich|same; right away|glykh|ɡlaɪ̯ç|—|—
+A|2|letzte|last|LETS-te|ˈlɛtstə|—|—
+A|2|eigen|own|EYE-gen|ˈaɪ̯ɡn̩|—|—
+A|2|einfach|simple, easy|INE-fahkh|ˈaɪ̯nfax|einfacher|am einfachsten
+A|2|schnell|fast, quick|shnell|ʃnɛl|schneller|am schnellsten
+A|2|deutsch|German|doytsh|dɔʏ̯tʃ|—|—
+A|2|schlecht|bad|shlekht|ʃlɛçt|schlechter|am schlechtesten
+A|2|nah|near, close|nah|naː|näher|am nächsten
+A|2|weit|far; wide|vite|vaɪ̯t|weiter|am weitesten
+A|2|kurz|short|koorts|kʊʁts|kürzer|am kürzesten
+A|2|schwer|heavy; difficult|shvair|ʃveːɐ̯|schwerer|am schwersten
+W|3|sechs|Number|six|zeks|zɛks|
+W|3|sieben|Number|seven|ZEE-ben|ˈziːbn̩|
+W|3|acht|Number|eight|ahkht|axt|
+W|3|neun|Number|nine|noyn|nɔʏ̯n|
+W|3|elf|Number|eleven|elf|ɛlf|
+W|3|zwanzig|Number|twenty|TSVAHN-tsikh|ˈtsvantsɪç|
+W|3|tausend|Number|thousand|TOW-zent|ˈtaʊ̯zn̩t|
+W|3|woher|Question word|where from|voh-HAIR|voˈheːɐ̯|Woher kommst du? = Where are you from?
+W|3|wohin|Question word|where to|voh-HIN|voˈhɪn|
+W|3|links|Adverb|left|links|lɪŋks|
+W|3|rechts|Adverb|right (direction)|rekhts|ʁɛçts|
+W|3|einmal|Adverb|once; one time|INE-mahl|ˈaɪ̯nmaːl|
+W|3|hallo|Interjection|hello|hah-LOH|haˈloː|
+W|3|tschüss|Interjection|bye|chuess|tʃʏs|
+W|3|leider|Adverb|unfortunately|LY-der|ˈlaɪ̯dɐ|
+W|3|zuerst|Adverb|first, at first|tsoo-AIRST|tsuˈʔeːɐ̯st|
+W|3|endlich|Adverb|finally, at last|ENT-likh|ˈɛntlɪç|
+W|3|nie|Adverb|never|nee|niː|
+W|3|manchmal|Adverb|sometimes|MAHNKH-mahl|ˈmançmaːl|
+W|3|neben|Preposition|next to, beside|NAY-ben|ˈneːbn̩|
+W|3|hinter|Preposition|behind|HIN-ter|ˈhɪntɐ|
+W|3|während|Preposition|during; while|VAIR-ent|ˈvɛːʁənt|
+W|3|trotzdem|Adverb|nevertheless, anyway|TROTS-dem|ˈtʁɔtsdeːm|
+W|3|deshalb|Adverb|that's why, therefore|DESS-hahlp|ˈdɛshalp|
+V|3|erzählen|to tell (a story)|air-TSAY-len|ɛɐ̯ˈtsɛːlən|erzähle,erzählst,erzählt|erzählte|hat erzählt|
+V|3|versuchen|to try|fair-ZOO-khen|fɛɐ̯ˈzuːxn̩|versuche,versuchst,versucht|versuchte|hat versucht|
+V|3|erklären|to explain|air-KLAIR-en|ɛɐ̯ˈklɛːʁən|erkläre,erklärst,erklärt|erklärte|hat erklärt|
+V|3|ziehen|to pull; to move (house)|TSEE-en|ˈtsiːən|ziehe,ziehst,zieht|zog|hat gezogen|ist gezogen when it means moving house.
+V|3|scheinen|to seem; to shine|SHY-nen|ˈʃaɪ̯nən|scheine,scheinst,scheint|schien|hat geschienen|
+V|3|fallen|to fall|FAHL-len|ˈfalən|falle,fällst,fällt|fiel|ist gefallen|
+V|3|legen|to lay, to put down (flat)|LAY-gen|ˈleːɡn̩|lege,legst,legt|legte|hat gelegt|
+V|3|nennen|to name, to call|NENN-en|ˈnɛnən|nenne,nennst,nennt|nannte|hat genannt|
+V|3|führen|to lead, to guide|FUE-ren|ˈfyːʁən|führe,führst,führt|führte|hat geführt|
+V|3|trinken|to drink|TRING-ken|ˈtʁɪŋkn̩|trinke,trinkst,trinkt|trank|hat getrunken|
+V|3|schlafen|to sleep|SHLAH-fen|ˈʃlaːfn̩|schlafe,schläfst,schläft|schlief|hat geschlafen|
+V|3|lesen|to read|LAY-zen|ˈleːzn̩|lese,liest,liest|las|hat gelesen|
+V|3|kaufen|to buy|KOW-fen|ˈkaʊ̯fn̩|kaufe,kaufst,kauft|kaufte|hat gekauft|
+V|3|bezahlen|to pay|be-TSAH-len|bəˈtsaːlən|bezahle,bezahlst,bezahlt|bezahlte|hat bezahlt|
+V|3|öffnen|to open|OEFF-nen|ˈœfnən|öffne,öffnest,öffnet|öffnete|hat geöffnet|
+V|3|warten|to wait|VAR-ten|ˈvaʁtn̩|warte,wartest,wartet|wartete|hat gewartet|warten auf = to wait for.
+V|3|lieben|to love|LEE-ben|ˈliːbn̩|liebe,liebst,liebt|liebte|hat geliebt|
+V|3|reisen|to travel|RY-zen|ˈʁaɪ̯zn̩|reise,reist,reist|reiste|ist gereist|
+V|3|kochen|to cook|KOKH-en|ˈkɔxn̩|koche,kochst,kocht|kochte|hat gekocht|
+V|3|vergessen|to forget|fair-GESS-en|fɛɐ̯ˈɡɛsn̩|vergesse,vergisst,vergisst|vergaß|hat vergessen|
+V|3|verlieren|to lose|fair-LEE-ren|fɛɐ̯ˈliːʁən|verliere,verlierst,verliert|verlor|hat verloren|
+V|3|gewinnen|to win|ge-VINN-en|ɡəˈvɪnən|gewinne,gewinnst,gewinnt|gewann|hat gewonnen|
+V|3|fühlen|to feel|FUE-len|ˈfyːlən|fühle,fühlst,fühlt|fühlte|hat gefühlt|sich fühlen: Ich fühle mich gut.
+V|3|anrufen|to call (on the phone)|AHN-roo-fen|ˈanʁuːfn̩|rufe an,rufst an,ruft an|rief an|hat angerufen|Separable.
+V|3|aufstehen|to get up, to stand up|OWF-shtay-en|ˈaʊ̯fʃteːən|stehe auf,stehst auf,steht auf|stand auf|ist aufgestanden|Separable.
+V|3|einkaufen|to go shopping|INE-kow-fen|ˈaɪ̯nkaʊ̯fn̩|kaufe ein,kaufst ein,kauft ein|kaufte ein|hat eingekauft|Separable.
+V|3|vorstellen|to introduce; (sich) to imagine|FOR-shtell-en|ˈfoːɐ̯ʃtɛlən|stelle vor,stellst vor,stellt vor|stellte vor|hat vorgestellt|Separable.
+V|3|antworten|to answer|AHNT-vor-ten|ˈantvɔʁtn̩|antworte,antwortest,antwortet|antwortete|hat geantwortet|
+V|3|zahlen|to pay|TSAH-len|ˈtsaːlən|zahle,zahlst,zahlt|zahlte|hat gezahlt|
+V|3|bestellen|to order|be-SHTELL-en|bəˈʃtɛlən|bestelle,bestellst,bestellt|bestellte|hat bestellt|
+V|3|mitkommen|to come along|MIT-komm-en|ˈmɪtkɔmən|komme mit,kommst mit,kommt mit|kam mit|ist mitgekommen|Separable.
+V|3|sterben|to die|SHTAIR-ben|ˈʃtɛʁbn̩|sterbe,stirbst,stirbt|starb|ist gestorben|
+V|3|vergleichen|to compare|fair-GLY-khen|fɛɐ̯ˈɡlaɪ̯çn̩|vergleiche,vergleichst,vergleicht|verglich|hat verglichen|
+N|3|Freundin|die|Freundinnen|friend (female); girlfriend|FROYN-din|ˈfʁɔʏ̯ndɪn
+N|3|Bruder|der|Brüder|brother|BROO-der|ˈbʁuːdɐ
+N|3|Schwester|die|Schwestern|sister|SHVESS-ter|ˈʃvɛstɐ
+N|3|Eltern|die|Eltern|parents (plural only)|ELL-tern|ˈɛltɐn
+N|3|Monat|der|Monate|month|MOH-naht|ˈmoːnat
+N|3|Minute|die|Minuten|minute|mi-NOO-te|miˈnuːtə
+N|3|Anfang|der|Anfänge|beginning|AHN-fahng|ˈanfaŋ
+N|3|Ding|das|Dinge|thing|ding|dɪŋ
+N|3|Sprache|die|Sprachen|language|SHPRAH-khe|ˈʃpʁaːxə
+N|3|Buch|das|Bücher|book|bookh|buːx
+N|3|Zimmer|das|Zimmer|room|TSIMM-er|ˈtsɪmɐ
+N|3|Tür|die|Türen|door|tuer|tyːɐ̯
+N|3|Tisch|der|Tische|table|tish|tɪʃ
+N|3|Straße|die|Straßen|street, road|SHTRAH-se|ˈʃtʁaːsə
+N|3|Auto|das|Autos|car|OW-toh|ˈaʊ̯to
+N|3|Zug|der|Züge|train|tsook|tsuːk
+N|3|Bahnhof|der|Bahnhöfe|railway station|BAHN-hohf|ˈbaːnhoːf
+N|3|Essen|das|—|food; meal|ESS-en|ˈɛsn̩
+N|3|Brot|das|Brote|bread|broht|bʁoːt
+N|3|Kaffee|der|Kaffees|coffee|KAHF-fay|ˈkafe
+N|3|Tee|der|Tees|tea|tay|teː
+N|3|Milch|die|—|milk|milkh|mɪlç
+N|3|Antwort|die|Antworten|answer|AHNT-vort|ˈantvɔʁt
+N|3|Arzt|der|Ärzte|doctor (male)|artst|aːɐ̯tst
+N|3|Körper|der|Körper|body|KOER-per|ˈkœʁpɐ
+N|3|Herz|das|Herzen|heart|hairts|hɛʁts
+N|3|Firma|die|Firmen|company, firm|FEER-mah|ˈfɪʁma
+N|3|Wohnung|die|Wohnungen|apartment, flat|VOH-noong|ˈvoːnʊŋ
+N|3|Hund|der|Hunde|dog|hoont|hʊnt
+N|3|Katze|die|Katzen|cat|KAHT-se|ˈkatsə
+N|3|Sonne|die|Sonnen|sun|ZONN-e|ˈzɔnə
+N|3|Wetter|das|—|weather|VETT-er|ˈvɛtɐ
+N|3|Hilfe|die|Hilfen|help|HILL-fe|ˈhɪlfə
+N|3|Idee|die|Ideen|idea|ee-DAY|iˈdeː
+N|3|Lehrer|der|Lehrer|teacher (male)|LAY-rer|ˈleːʁɐ
+N|3|Student|der|Studenten|student (male)|shtoo-DENT|ʃtuˈdɛnt
+N|3|Preis|der|Preise|price; prize|price|pʁaɪ̯s
+N|3|Termin|der|Termine|appointment|tair-MEEN|tɛʁˈmiːn
+N|3|Urlaub|der|Urlaube|holiday, vacation|OOR-lowp|ˈuːɐ̯laʊ̯p
+N|3|Bier|das|Biere|beer|beer|biːɐ̯
+N|3|Fenster|das|Fenster|window|FENN-ster|ˈfɛnstɐ
+N|3|Stück|das|Stücke|piece|shtueck|ʃtʏk
+N|3|Kirche|die|Kirchen|church|KEER-khe|ˈkɪʁçə
+N|3|Frühstück|das|Frühstücke|breakfast|FRUE-shtueck|ˈfʁyːʃtʏk
+N|3|Ziel|das|Ziele|goal, destination|tseel|tsiːl
+A|3|spät|late|shpayt|ʃpɛːt|später|am spätesten
+A|3|früh|early|frue|fʁyː|früher|am frühesten
+A|3|langsam|slow|LAHNG-zahm|ˈlaŋzaːm|langsamer|am langsamsten
+A|3|leicht|light; easy|lykht|laɪ̯çt|leichter|am leichtesten
+A|3|warm|warm|varm|vaʁm|wärmer|am wärmsten
+A|3|kalt|cold|kahlt|kalt|kälter|am kältesten
+A|3|heiß|hot|hice|haɪ̯s|heißer|am heißesten
+A|3|teuer|expensive|TOY-er|ˈtɔʏ̯ɐ|teurer|am teuersten
+A|3|billig|cheap|BILL-ikh|ˈbɪlɪç|billiger|am billigsten
+A|3|glücklich|happy|GLUECK-likh|ˈɡlʏklɪç|glücklicher|am glücklichsten
+A|3|müde|tired|MUE-de|ˈmyːdə|müder|am müdesten
+A|3|krank|ill, sick|krahnk|kʁaŋk|kränker|am kränksten
+A|3|falsch|wrong, false|fahlsh|falʃ|—|—
+A|3|fertig|ready; finished|FAIR-tikh|ˈfɛʁtɪç|—|—
+A|3|stark|strong|shtark|ʃtaʁk|stärker|am stärksten
+A|3|frei|free|fry|fʁaɪ̯|freier|am freiesten
+A|3|ruhig|quiet, calm|ROO-ikh|ˈʁuːɪç|ruhiger|am ruhigsten
+A|3|interessant|interesting|in-te-reh-SAHNT|ɪntəʁɛˈsant|interessanter|am interessantesten
+A|3|lecker|tasty, delicious|LECK-er|ˈlɛkɐ|leckerer|am leckersten
+A|3|voll|full|foll|fɔl|voller|am vollsten
+</script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const raw=document.getElementById('data').textContent.trim().split('\n');
+const W=raw.map((l,i)=>{const p=l.split('|');const t=p[0],b=+p[1];
+ if(t==='N')return{i,t,b,w:p[2],art:p[3],pl:p[4],en:p[5],say:p[6],ipa:p[7],pos:'Noun'};
+ if(t==='V'){const pr=p[6].split(',');return{i,t,b,w:p[2],en:p[3],say:p[4],ipa:p[5],pr,pt:p[7],pf:p[8],note:p[9],pos:'Verb'}}
+ if(t==='A')return{i,t,b,w:p[2],en:p[3],say:p[4],ipa:p[5],cm:p[6],sp:p[7],pos:'Adjective'};
+ return{i,t,b,w:p[2],pos:p[3],en:p[4],say:p[5],ipa:p[6],note:p[7]}});
+const gname={der:'masculine',die:'feminine',das:'neuter'};
+const perf=v=>{const [aux,...r]=v.pf.split(' ');return 'er '+aux+' '+r.join(' ')};
+const fut=v=>'er wird '+v.w;
+const sayHtml=w=>esc(w.say).replace(/([A-ZÄÖÜ]{2,}[A-ZÄÖÜ]*)/g,'<b>$1</b>');
+const formsText=w=>{
+ if(w.t==='N')return w.pl==='—'?'No plural in normal use':(w.en.includes('plural only')?'Plural only: die '+w.pl:'Plural: die '+w.pl);
+ if(w.t==='V')return null;
+ if(w.t==='A')return w.cm==='—'?'Usually no comparative':w.cm+', '+w.sp;
+ return w.note||'';};
+const formsHtml=w=>{
+ if(w.t==='V')return `<em>Present</em> ich ${esc(w.pr[0])}, du ${esc(w.pr[1])}, er ${esc(w.pr[2])}<br><em>Past</em> er ${esc(w.pt)}<br><em>Perfect</em> ${esc(perf(w))}<br><em>Future</em> ${esc(fut(w))}`+(w.note?`<br><em>${esc(w.note)}</em>`:'');
+ if(w.t==='N'||w.t==='A'){const s=formsText(w);return esc(s)}
+ return `<em>${esc(w.note||'')}</em>`;};
+let store={};try{store=JSON.parse(localStorage.getItem('gw-known')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('gw-known',JSON.stringify(store))}catch(e){}};
+const key=w=>w.t+':'+w.w;
+const TYPES=[['all','All'],['N','Nouns'],['V','Verbs'],['A','Adjectives'],['W','Other']];
+let type='all',deck=[],pos=0,flipped=false;
+const $=id=>document.getElementById(id);
+$('types').innerHTML=TYPES.map(([k,l])=>`<button data-t="${k}" class="${k==='all'?'on':''}">${l}</button>`).join('');
+const pool=()=>W.filter(w=>(type==='all'||w.t===type)&&(+$('band').value===0||w.b===+$('band').value)&&(!$('unknown').checked||!store[key(w)]));
+const build=(shuffle)=>{deck=pool();if(shuffle){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}pos=0;flipped=false;draw()};
+const edge=w=>w.t==='N'?`var(--${w.art})`:'var(--ink)';
+const draw=()=>{const c=$('card');
+ if(!deck.length){c.style.setProperty('--edge','var(--das)');c.innerHTML='<div class="big" style="font-size:40px">All done here</div><p>You have marked every word in this set as known. Untick "Only words I don\'t know yet" or pick another set.</p>';prog();return}
+ const w=deck[pos];c.style.setProperty('--edge',edge(w));
+ const art=w.t==='N'?`<span class="art">${esc(w.art)}</span> `:'';
+ let back='';
+ if(flipped){let f='';
+  if(w.t==='V')f=`<dl class="forms"><dt>Present</dt><dd>ich ${esc(w.pr[0])} · du ${esc(w.pr[1])} · er ${esc(w.pr[2])}</dd><dt>Past</dt><dd>er ${esc(w.pt)}</dd><dt>Perfect</dt><dd>${esc(perf(w))}</dd><dt>Future</dt><dd>${esc(fut(w))}</dd></dl>`+(w.note?`<div class="hint" style="padding-top:8px">${esc(w.note)}</div>`:'');
+  else if(w.t==='N')f=`<dl class="forms"><dt>Gender</dt><dd>${esc(gname[w.art])}</dd><dt>Plural</dt><dd>${w.pl==='—'?'none in normal use':'die '+esc(w.pl)}</dd></dl>`;
+  else if(w.t==='A')f=w.cm==='—'?'':`<dl class="forms"><dt>Comparative</dt><dd>${esc(w.cm)}</dd><dt>Superlative</dt><dd>${esc(w.sp)}</dd></dl>`;
+  else if(w.note)f=`<div class="hint" style="padding-top:8px">${esc(w.note)}</div>`;
+  back=`<div class="back"><div class="mean">${esc(w.en)}</div>${f}</div>`}
+ else back='<div class="hint">Say it aloud, guess the meaning, then flip.</div>';
+ c.innerHTML=`<div class="meta"><span>${esc(w.pos)}${store[key(w)]?' · known':''}</span><span>${pos+1} of ${deck.length}</span></div><div class="big">${art}${esc(w.w)}</div><div class="say">${sayHtml(w)} <span class="ipa">[${esc(w.ipa)}]</span></div>${back}`;
+ c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');prog()};
+const prog=()=>{const p=W.filter(w=>(type==='all'||w.t===type)&&(+$('band').value===0||w.b===+$('band').value));const k=p.filter(w=>store[key(w)]).length;$('prog').textContent=`${k} of ${p.length} words in this set marked known`;$('pbar').style.width=(p.length?k/p.length*100:0)+'%'};
+const flip=()=>{flipped=!flipped;draw()};
+const move=d=>{if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;flipped=false;draw()};
+const know=()=>{if(!deck.length)return;const w=deck[pos];store[key(w)]=!store[key(w)];if(!store[key(w)])delete store[key(w)];save();renderTable();if($('unknown').checked&&store[key(w)]){deck.splice(pos,1);if(pos>=deck.length)pos=0;flipped=false;draw()}else move(1)};
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang))}catch(e){return[]}};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=voices()[0];if(v)u.voice=v;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+if(!('speechSynthesis' in window)){$('say').style.display='none'}
+$('say').onclick=()=>{if(deck.length){const w=deck[pos];speak((w.t==='N'?w.art+' ':'')+w.w)}};
+$('card').onclick=flip;$('flip').onclick=flip;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('shuf').onclick=()=>build(true);$('know').onclick=know;
+$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;for(const x of $('types').children)x.classList.toggle('on',x===b);build(false)};
+$('band').onchange=()=>build(false);$('unknown').onchange=()=>build(false);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '||e.key==='Enter'){if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key==='k'||e.key==='K')know()});
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const renderTable=()=>{const q=$('q').value.trim().toLowerCase();
+ let rows=W.filter(w=>(type==='all'||w.t===type)&&(+$('band').value===0||w.b===+$('band').value));
+ if(q)rows=rows.filter(w=>(w.w+' '+w.en+' '+(w.pl||'')).toLowerCase().includes(q));
+ if($('sort').value==='a')rows=[...rows].sort((a,b)=>a.w.localeCompare(b.w,'de'));
+ const canSpeak='speechSynthesis' in window;
+ $('tbl').tBodies[0].innerHTML=rows.map(w=>`<tr class="${store[key(w)]?'done':''}"><td class="n">${w.i+1}</td><td class="w">${w.t==='N'?`<span class="a" style="color:var(--${w.art})">${esc(w.art)}</span>`:''}${esc(w.w)}${canSpeak?`<button class="spk" data-s="${esc((w.t==='N'?w.art+' ':'')+w.w)}" aria-label="Hear ${esc(w.w)}">${spk}</button>`:''}</td><td>${sayHtml(w)}<br><span class="ipa">[${esc(w.ipa)}]</span></td><td class="m">${esc(w.en)}</td><td><span class="pos">${esc(w.t==='N'?'Noun, '+gname[w.art]:w.pos)}</span></td><td class="f">${formsHtml(w)}</td></tr>`).join('')||'<tr><td colspan="6">No words match. Try fewer letters, or switch the type to All.</td></tr>';
+ $('count').textContent=rows.length+' words';
+ $('tbl').classList.toggle('hide',$('hideEn').checked)};
+$('tbl').onclick=e=>{const b=e.target.closest('.spk');if(b)speak(b.dataset.s)};
+$('q').oninput=renderTable;$('sort').onchange=renderTable;$('hideEn').onchange=renderTable;
+const sync=()=>renderTable();$('types').addEventListener('click',sync);$('band').addEventListener('change',sync);
+build(false);renderTable();
+}
+</script>
+</body></html>
